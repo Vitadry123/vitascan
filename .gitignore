@@ -1,0 +1,26 @@
+# Dépendances
+node_modules/
+
+# Dossier web généré (copie pour Capacitor) — reconstruit par `npm run build:web`
+www/
+
+# NB : js/vendor/ (html5-qrcode, supabase) EST versionné exprès pour que la
+# PWA web fonctionne sans étape de build. On le régénère avec `npm run vendor`.
+
+# iOS / Capacitor (généré ; sur Mac)
+ios/App/Pods/
+ios/App/App/public/
+ios/App/DerivedData/
+ios/.xcode.env.local
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+
+# Divers
+.DS_Store
+*.log
+npm-debug.log*
+
+# Fichiers personnels sans rapport avec l'app (ne pas pousser sur GitHub)
+documents-comptable-2026/
+.claude/settings.local.json
+.agents/

@@ -1,0 +1,32 @@
+{
+  "name": "vitascan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VitaScan — scanne un produit alimentaire, obtiens un score nutritionnel clair et trouve des alternatives plus saines.",
+  "scripts": {
+    "test": "node --test",
+    "build:web": "node scripts/copy-web.mjs",
+    "vendor": "node scripts/copy-vendor.mjs",
+    "prepare:ios": "npm run vendor && npm run build:web && npx cap sync ios",
+    "cap:sync": "npx cap sync ios",
+    "cap:copy": "npx cap copy ios",
+    "cap:open": "npx cap open ios",
+    "icons": "node scripts/gen-icons.mjs",
+    "assets": "npx @capacitor/assets generate --ios",
+    "serve": "npx --yes http-server -p 8126 -c-1"
+  },
+  "dependencies": {
+    "@capacitor/app": "^7.0.0",
+    "@capacitor/browser": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0",
+    "@capacitor/keyboard": "^7.0.0",
+    "@capacitor/status-bar": "^7.0.0",
+    "@supabase/supabase-js": "^2.52.0",
+    "html5-qrcode": "2.3.8"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.0.0"
+  }
+}

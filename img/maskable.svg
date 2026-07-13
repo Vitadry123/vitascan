@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Icône "maskable" : logo VitaScan inséré dans la zone de sécurité
+       (marge ~18 %) sur fond crème opaque, pour les icônes adaptatives
+       Android (le système peut la masquer en cercle, arrondi, etc.). -->
+  <rect width="400" height="400" fill="#faf8f4"/>
+  <g transform="translate(72 72) scale(0.64)">
+    <circle cx="200" cy="200" r="160" fill="none" stroke="#a3bd8d" stroke-width="12"/>
+    <g transform="rotate(-28 165 150)">
+      <path d="M165 60 C120 95 108 170 165 235 C210 175 210 100 165 60 Z" fill="#2e6b45"/>
+      <path d="M165 90 L165 225 M165 150 L140 120 M165 185 L192 150" stroke="#faf8f4" stroke-width="9" stroke-linecap="round" fill="none"/>
+    </g>
+    <g transform="rotate(24 240 150)">
+      <path d="M240 55 C193 92 182 170 240 238 C287 176 286 98 240 55 Z" fill="#9ab87a"/>
+      <path d="M240 88 L240 228 M240 150 L214 118 M240 188 L268 152" stroke="#faf8f4" stroke-width="9" stroke-linecap="round" fill="none"/>
+    </g>
+    <g fill="#2e6b45">
+      <rect x="128" y="268" width="9"  height="66"/>
+      <rect x="143" y="268" width="5"  height="66"/>
+      <rect x="154" y="268" width="12" height="66"/>
+      <rect x="172" y="268" width="5"  height="66"/>
+      <rect x="183" y="268" width="8"  height="66"/>
+      <rect x="197" y="268" width="14" height="66"/>
+      <rect x="217" y="268" width="5"  height="66"/>
+      <rect x="228" y="268" width="9"  height="66"/>
+      <rect x="243" y="268" width="5"  height="66"/>
+      <rect x="254" y="268" width="12" height="66"/>
+    </g>
+  </g>
+</svg>

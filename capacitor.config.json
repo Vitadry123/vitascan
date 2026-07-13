@@ -1,0 +1,22 @@
+{
+  "appId": "be.vitadry.vitascan",
+  "appName": "VitaScan",
+  "webDir": "www",
+  "backgroundColor": "#faf8f4",
+  "ios": {
+    "contentInset": "always",
+    "backgroundColor": "#faf8f4",
+    "limitsNavigationsToAppBoundDomains": false
+  },
+  "plugins": {
+    "Keyboard": {
+      "resize": "native",
+      "resizeOnFullScreen": true
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#faf8f4",
+      "overlaysWebView": false
+    }
+  }
+}

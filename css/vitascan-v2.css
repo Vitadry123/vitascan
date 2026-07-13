@@ -1,0 +1,105 @@
+/* ============================================================
+   VITASCAN-V2.CSS — Styles additionnels autonomes.
+   Modale · Nutri-Score · Eco-Score · Détail de la note.
+   Palette VitaScan : vert #0e5d4e / #0e8a5f, fond #fbfaf7.
+   À charger APRÈS css/style.css.
+   ============================================================ */
+
+/* ---------- MODALE ---------- */
+#vts-modal-overlay {
+  position: fixed; inset: 0; z-index: 1000;
+  display: none; align-items: center; justify-content: center;
+  padding: 20px;
+  background: rgba(13, 40, 34, 0);
+  -webkit-backdrop-filter: blur(0px); backdrop-filter: blur(0px);
+  transition: background .18s ease, backdrop-filter .18s ease;
+}
+#vts-modal-overlay.ouvert {
+  display: flex;
+  background: rgba(13, 40, 34, .48);
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+}
+.vts-modal {
+  position: relative;
+  width: 100%; max-width: 400px;
+  background: #fff; border-radius: 24px;
+  padding: 26px 22px 20px;
+  box-shadow: 0 24px 60px rgba(13, 40, 34, .28);
+  transform: translateY(14px) scale(.98); opacity: 0;
+  transition: transform .2s cubic-bezier(.22,1,.36,1), opacity .2s ease;
+}
+#vts-modal-overlay.ouvert .vts-modal { transform: translateY(0) scale(1); opacity: 1; }
+.vts-modal-x {
+  position: absolute; top: 14px; right: 14px;
+  width: 34px; height: 34px; border: 0; border-radius: 50%;
+  background: #f0f4f2; color: #64736f; font-size: 15px; cursor: pointer;
+  display: grid; place-items: center;
+}
+.vts-modal-x:hover { background: #e6ede9; color: #0e5d4e; }
+.vts-modal-titre { margin: 0 0 8px; font-size: 20px; font-weight: 800; color: #0e5d4e; padding-right: 30px; }
+.vts-modal-msg { margin: 0 0 16px; color: #4a5b56; line-height: 1.4; font-size: 15px; }
+.vts-modal-champ {
+  width: 100%; box-sizing: border-box;
+  border: 1px solid rgba(14,93,78,.22); border-radius: 14px;
+  padding: 13px 14px; font-size: 16px; background: #fbfaf7; color: #1d2b27;
+  margin-bottom: 18px;
+}
+.vts-modal-champ:focus { outline: 2px solid rgba(14,93,78,.2); border-color: #0e5d4e; }
+.vts-modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+.vts-modal-btn {
+  border: 0; border-radius: 14px; padding: 12px 18px;
+  font-size: 15px; font-weight: 700; cursor: pointer; min-width: 96px;
+}
+.vts-modal-btn.principal { background: #0e5d4e; color: #fff; }
+.vts-modal-btn.principal:hover { background: #0b4c40; }
+.vts-modal-btn.principal.danger { background: #d94141; }
+.vts-modal-btn.principal.danger:hover { background: #bf3535; }
+.vts-modal-btn.discret { background: #f0f4f2; color: #4a5b56; }
+.vts-modal-btn.discret:hover { background: #e6ede9; }
+@media (max-width: 380px) {
+  .vts-modal-actions { flex-direction: column-reverse; }
+  .vts-modal-btn { width: 100%; }
+}
+
+/* ---------- LIGNE NUTRI-SCORE / ECO-SCORE / NOVA ---------- */
+.vts-scores-officiels {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin: 14px 0 4px;
+}
+.vts-score-off {
+  flex: 1; min-width: 96px;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  background: #fff; border: 1px solid rgba(14,93,78,.14);
+  border-radius: 18px; padding: 12px 10px; text-align: center;
+}
+.vts-score-off-label { font-size: 12px; font-weight: 700; color: #64736f; text-transform: uppercase; letter-spacing: .3px; }
+.vts-score-off-badge {
+  width: 42px; height: 42px; border-radius: 12px;
+  display: grid; place-items: center;
+  font-size: 22px; font-weight: 900; color: #fff;
+}
+.vts-score-off-badge.vide { background: #e6ede9; color: #9aa8a3; font-size: 15px; font-weight: 700; }
+.vts-score-off-sous { font-size: 12px; color: #64736f; line-height: 1.2; }
+/* couleurs officielles Nutri-Score A→E */
+.ns-a { background: #038141; } .ns-b { background: #85bb2f; }
+.ns-c { background: #fecb02; color: #3a3a00 !important; } .ns-d { background: #ee8100; }
+.ns-e { background: #e63e11; }
+/* couleurs Eco-Score A→E (mêmes conventions) */
+.es-a { background: #038141; } .es-b { background: #85bb2f; }
+.es-c { background: #fecb02; color: #3a3a00 !important; } .es-d { background: #ee8100; }
+.es-e { background: #e63e11; }
+
+/* ---------- DÉTAIL DE LA NOTE VITASCAN ---------- */
+.vts-detail-note { margin: 8px 0 4px; }
+.vts-detail-ligne {
+  display: grid; grid-template-columns: 1fr auto; align-items: center;
+  gap: 10px 12px; margin-bottom: 12px;
+}
+.vts-detail-nom { font-size: 14px; font-weight: 600; color: #1d2b27; }
+.vts-detail-val { font-size: 14px; font-weight: 800; color: #0e5d4e; white-space: nowrap; }
+.vts-detail-barre {
+  grid-column: 1 / -1; height: 8px; border-radius: 99px;
+  background: #eef2f0; overflow: hidden;
+}
+.vts-detail-remplissage { height: 100%; border-radius: 99px; transition: width .5s cubic-bezier(.22,1,.36,1); }
+.vts-detail-note .aide { margin-top: 6px; }

@@ -1,0 +1,98 @@
+# ============================================================
+# codemagic.yaml — Build iOS VitaScan dans le cloud (Codemagic)
+# et envoi automatique vers TestFlight.
+#
+# Prérequis côté Codemagic (voir docs/BUILD-CLOUD-CODEMAGIC.md) :
+#   1. Connecter ce dépôt GitHub à Codemagic.
+#   2. Créer l'intégration « App Store Connect » nommée ci-dessous
+#      (Teams > Integrations > Developer Portal) avec ta clé API ASC.
+#   3. Vérifier que BUNDLE_ID correspond à l'App ID créé dans
+#      App Store Connect (provisoire : be.vitadry.vitascan).
+#
+# Aucune clé/secret n'est stocké dans ce fichier : la signature se
+# fait via l'intégration App Store Connect gérée par Codemagic.
+# ============================================================
+
+workflows:
+  ios-testflight:
+    name: iOS — TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+
+    environment:
+      groups: []
+      vars:
+        BUNDLE_ID: "be.vitadry.vitascan"   # ⚠️ à remplacer si l'App ID définitif diffère
+        XCODE_WORKSPACE: "ios/App/App.xcworkspace"
+        XCODE_SCHEME: "App"
+        APP_STORE_APPLE_ID: ""             # (optionnel) ID numérique de l'app dans ASC
+      node: 20
+      xcode: latest
+      cocoapods: default
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: be.vitadry.vitascan   # ⚠️ garder synchronisé avec BUNDLE_ID
+
+    integrations:
+      # Nom EXACT de l'intégration créée dans Codemagic
+      # (Teams > Personal Account > Integrations > Developer Portal > Manage keys)
+      app_store_connect: vitascan-asc
+
+    # Build déclenché à chaque push sur main (modifiable dans l'UI Codemagic)
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+
+    scripts:
+      - name: Installer les dépendances npm
+        script: npm ci || npm install
+
+      - name: Préparer le web + synchroniser Capacitor (vendor + www + cap sync)
+        script: npm run prepare:ios
+
+      - name: Lancer les tests
+        script: npm test
+
+      - name: Installer les pods iOS
+        script: |
+          cd ios/App
+          pod install --repo-update
+
+      - name: Numéro de build automatique (CFBundleVersion)
+        script: |
+          cd ios/App
+          # Chaque build TestFlight doit avoir un numéro unique et croissant.
+          # PROJECT_BUILD_NUMBER est fourni par Codemagic.
+          agvtool new-version -all $(($PROJECT_BUILD_NUMBER + 1))
+
+      - name: Appliquer les profils de signature
+        script: xcode-project use-profiles
+
+      - name: Compiler l'archive .ipa
+        script: |
+          xcode-project build-ipa \
+            --workspace "$XCODE_WORKSPACE" \
+            --scheme "$XCODE_SCHEME"
+
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        # Passe à true + ajoute beta_groups pour distribuer
+        # automatiquement à des testeurs externes :
+        # beta_groups:
+        #   - Testeurs VitaScan
+        submit_to_app_store: false
+      email:
+        recipients:
+          - contact@traiteurzaouli.com
+        notify:
+          success: true
+          failure: true

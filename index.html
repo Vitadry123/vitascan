@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <!-- zoom autorisé (accessibilité WCAG 1.4.4) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="VitaScan">
+  <meta name="theme-color" content="#0e5d4e">
+  <meta name="description" content="Scanne un produit alimentaire, obtiens un score nutritionnel clair et trouve des alternatives plus saines de la même catégorie.">
+  <title>VitaScan — Scanne et choisis mieux</title>
+  <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="img/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Styles additionnels v2 : modale, Nutri-Score, Eco-Score, détail note -->
+  <link rel="stylesheet" href="css/vitascan-v2.css">
+</head>
+<body>
+
+  <div id="toasts"></div>
+  <div id="chargement">
+    <div class="spinner"></div>
+    <p id="chargement-message">Analyse du produit...</p>
+  </div>
+
+  <!-- ================= ONBOARDING (premier lancement) ================= -->
+  <main id="ecran-onboarding" class="ecran onboarding">
+    <div id="onboarding-contenu" class="onboarding-zone"></div>
+  </main>
+
+  <!-- ================= CONNEXION ================= -->
+  <main id="ecran-connexion" class="ecran onboarding">
+    <div id="connexion-contenu" class="onboarding-zone"></div>
+  </main>
+
+  <!-- ================= ACCUEIL ================= -->
+  <main id="ecran-accueil" class="ecran">
+    <div id="accueil-contenu"></div>
+  </main>
+
+  <!-- ================= PRÉFÉRENCES ================= -->
+  <main id="ecran-prefs" class="ecran">
+    <div class="entete"><button class="btn-retour">←</button><h2>⚙️ <span data-t="prefsTitre">Mes préférences</span></h2></div>
+    <p id="prefs-info" class="aide"></p>
+    <div id="prefs-contenu" class="liste"></div>
+  </main>
+
+  <!-- ================= PRODUIT ================= -->
+  <main id="ecran-produit" class="ecran">
+    <div class="entete"><button class="btn-retour">←</button><h2>VitaScan</h2></div>
+    <div id="produit-contenu"></div>
+  </main>
+
+  <!-- ================= PRODUIT NON TROUVÉ =================
+       Le contenu est reconstruit dynamiquement par App
+       (afficherProduitIntrouvable) : nom, marque, recherche,
+       retour au scanner. On garde juste l'entête + une carte vide. -->
+  <main id="ecran-nontrouve" class="ecran">
+    <div class="entete"><button class="btn-retour">←</button><h2>Produit non trouvé</h2></div>
+    <div class="carte-info"></div>
+  </main>
+
+  <!-- ================= ALTERNATIVES ================= -->
+  <main id="ecran-alternatives" class="ecran">
+    <div class="entete"><button class="btn-retour">←</button><h2>🌱 <span data-t="alternatives">Alternatives</span></h2></div>
+    <div id="alternatives-contenu"></div>
+  </main>
+
+  <!-- ================= COMPARATEUR ================= -->
+  <main id="ecran-comparer" class="ecran">
+    <div class="entete"><h2 id="titre-comparer">⚖️ Comparer</h2></div>
+    <div id="comparer-contenu"></div>
+  </main>
+
+  <!-- ================= HISTORIQUE ================= -->
+  <main id="ecran-historique" class="ecran">
+    <div class="entete"><h2 id="titre-historique">Historique</h2></div>
+    <div id="historique-contenu" class="liste"></div>
+  </main>
+
+  <!-- ================= LISTES PERSONNALISÉES ================= -->
+  <main id="ecran-listes" class="ecran">
+    <div class="entete"><button class="btn-retour">←</button><h2 id="titre-listes">Mes listes</h2></div>
+    <div id="listes-contenu" class="liste"></div>
+  </main>
+
+  <!-- ================= MODE HORS LIGNE ================= -->
+  <main id="ecran-horsligne" class="ecran">
+    <div class="entete"><button class="btn-retour">←</button><h2 id="titre-horsligne">Hors ligne</h2></div>
+    <div id="horsligne-contenu" class="liste"></div>
+  </main>
+
+  <!-- ================= PREMIUM ================= -->
+  <main id="ecran-premium" class="ecran">
+    <div class="entete"><button class="btn-retour">←</button><h2>⭐ Premium</h2></div>
+    <div id="premium-contenu"></div>
+  </main>
+
+  <!-- ================= PROFIL ================= -->
+  <main id="ecran-profil" class="ecran">
+    <div class="entete"><h2>👤 <span data-t="profil">Profil</span></h2></div>
+    <div id="profil-contenu"></div>
+  </main>
+
+  <!-- ================= PARAMÈTRES ================= -->
+  <main id="ecran-parametres" class="ecran">
+    <div class="entete"><button class="btn-retour">←</button><h2 id="titre-parametres">Paramètres</h2></div>
+    <div id="parametres-contenu" class="liste"></div>
+  </main>
+
+  <!-- ================= SCANNER (overlay caméra) ================= -->
+  <div id="scanner-overlay">
+    <button id="scanner-retour" type="button" aria-label="Retour à l'accueil"
+      style="position:absolute;top:calc(env(safe-area-inset-top, 0px) + 14px);left:14px;z-index:30;display:flex;align-items:center;gap:6px;padding:11px 16px;border:0;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font:600 15px/1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)">← Retour</button>
+    <video id="scanner-video" playsinline muted></video>
+    <div id="scanner-html5"></div>
+    <div class="scanner-cadre"><div class="scanner-ligne"></div></div>
+    <p id="scanner-aide"></p>
+    <div class="scanner-boutons">
+      <button id="scanner-torche" class="btn"></button>
+      <button id="scanner-fermer" class="btn danger"></button>
+    </div>
+  </div>
+
+  <!-- ================= PAYWALL DOUX (overlay) ================= -->
+  <div id="paywall-overlay" class="overlay">
+    <div class="paywall-zone">
+      <span class="badge-premium grand">⭐</span>
+      <h2 id="paywall-titre">VitaScan Premium</h2>
+      <p id="paywall-message"></p>
+      <div id="paywall-avantages" class="avantages"></div>
+      <button id="paywall-acheter" class="btn principal grand"></button>
+      <button id="paywall-fermer" class="btn discret"></button>
+      <p id="paywall-independant" class="aide"></p>
+      <p id="paywall-legal" class="aide"></p>
+    </div>
+  </div>
+
+  <!-- ================= BARRE D'ONGLETS ================= -->
+  <nav class="tabs">
+    <button class="tab actif" data-ecran="accueil" data-ecran2="scan">📷<span>Scanner</span></button>
+    <button class="tab" data-ecran="historique" data-ecran2="historique">🕘<span>Historique</span></button>
+    <button class="tab" data-ecran="profil" data-ecran2="profil">👤<span>Profil</span></button>
+  </nav>
+
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/backend.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/premium.js"></script>
+  <script src="js/offline.js"></script>
+  <script src="js/score.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/scanner-fix-vitascan-ios.js?v=20260707"></script>
+  <script src="js/product-search-vitascan.js?v=20260707"></script>
+  <!-- Pont natif Capacitor (iOS) : sans effet sur le web classique -->
+  <script src="js/native.js"></script>
+
+  <!-- Câblage du bouton retour du scanner (ferme la caméra + revient à l'accueil) -->
+  <script>
+  (function () {
+    var btn = document.getElementById('scanner-retour');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      try { if (window.Scanner && typeof Scanner.arreter === 'function') Scanner.arreter(); } catch (e) {}
+      var ov = document.getElementById('scanner-overlay');
+      if (ov) ov.style.display = 'none';
+      var tab = document.querySelector('.tab[data-ecran="accueil"]');
+      if (tab) tab.click();
+    });
+  })();
+  </script>
+
+  <!-- PWA : enregistrement du service worker (démarrage instantané + shell hors ligne).
+       Nécessite HTTPS (ou localhost). Sans échec bloquant si non supporté. -->
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function (e) {
+        console.warn('[VitaScan] Service worker non enregistré :', e);
+      });
+    });
+  }
+  </script>
+</body>
+</html>
