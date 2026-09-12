@@ -32,6 +32,12 @@ puis `http://localhost:8126` (F12 → mode mobile).
 
 **Sur smartphone** — mets le dossier en ligne en **HTTPS** (obligatoire pour la caméra
 **et** pour le service worker de la PWA).
+
+**Mise en ligne (GitHub Pages)** — `.github/workflows/deploy-pages.yml` : à chaque push sur
+`main`, les tests tournent puis `www/` (fichiers web uniquement) est publié sur
+**https://vitadry123.github.io/vitascan/**. Prérequis unique : GitHub → Settings → Pages →
+Source = **GitHub Actions**. Côté Supabase : ajouter cette URL aux *Redirect URLs* (et comme
+*Site URL*) et `supabase secrets set ALLOWED_ORIGIN=https://vitadry123.github.io`.
 Le scan caméra fonctionne sur **Android** (API BarcodeDetector, optimisée) **et sur iPhone/Safari**
 (repli automatique sur la librairie html5-qrcode, préchargée — voir
 [js/scanner-fix-vitascan-ios.js](js/scanner-fix-vitascan-ios.js)). La saisie manuelle du
